@@ -1,0 +1,15 @@
+Method,Path,Purpose,Protection
+POST,/auth/register,Create account,Rate limited 3/min
+POST,/auth/login,Log in (session),Rate limited 5/min
+POST,/auth/logout,Log out,Session
+GET,/auth/me,Current user,Session
+GET,/recipes,List recipes (?owner= filter),Cached 60s query-string aware
+POST,/recipes,Create recipe,Session; clears cache on success
+GET,/recipes/<id>,Recipe detail,Public
+PUT,/recipes/<id>,Replace recipe,Owner only; clears cache
+PATCH,/recipes/<id>,Update recipe,Owner only; clears cache
+DELETE,/recipes/<id>,Delete recipe,Owner only; clears cache
+POST,/recipes/<id>/ratings,Rate a recipe,Session; rate limited 10/min; clears cache
+GET,/recipes/<id>/ratings,Rating summary,Cached 60s
+GET,/health,Health check,Public
+GET,/,Service index,Public
